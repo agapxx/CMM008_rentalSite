@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup - Equipment Rental System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Header -->
+        <div class="bg-blue-600 text-white p-6">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-cogs text-2xl"></i>
+                <h1 class="text-2xl font-bold">System Setup</h1>
+            </div>
+            <p class="text-blue-100 mt-1">Configure your database and create the administrator account</p>
+        </div>
+
+        <!-- Form -->
+        <form id="setupForm" class="p-6 md:p-8 space-y-8">
+            <!-- Section 1: Database Configuration -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                    <i class="fas fa-database text-blue-600"></i>
+                    Database Connection
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="db_host" class="block text-sm font-medium text-gray-700 mb-1">Hostname</label>
+                        <input type="text" id="db_host" name="db_host" value="localhost" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="db_user" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" id="db_user" name="db_user" value="root" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="db_pass" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="db_pass" name="db_pass"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                            placeholder="(leave blank if none)">
+                    </div>
+                    <div>
+                        <label for="db_name" class="block text-sm font-medium text-gray-700 mb-1">Database Name</label>
+                        <input type="text" id="db_name" name="db_name" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                            placeholder="equipment_rental">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Administrator Account -->
+            <div>
+                <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                    <i class="fas fa-user-shield text-blue-600"></i>
+                    Administrator Account
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="admin_firstname" class="block text-sm font-medium text-gray-700 mb-1">First
+                            Name</label>
+                        <input type="text" id="admin_firstname" name="admin_firstname" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="admin_lastname" class="block text-sm font-medium text-gray-700 mb-1">Last
+                            Name</label>
+                        <input type="text" id="admin_lastname" name="admin_lastname" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="admin_username"
+                            class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" id="admin_username" name="admin_username" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="admin_email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" id="admin_email" name="admin_email" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="admin_phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                        <input type="tel" id="admin_phone" name="admin_phone"
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="admin_password"
+                            class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="admin_password" name="admin_password" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                            placeholder="At least 6 characters">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="admin_confirm_password" class="block text-sm font-medium text-gray-700 mb-1">Confirm
+                            Password</label>
+                        <input type="password" id="admin_confirm_password" name="admin_confirm_password" required
+                            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                            placeholder="Re-enter your password">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Message Area -->
+            <div id="message" class="hidden p-4 rounded-lg"></div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-end">
+                <button type="submit" id="submitBtn"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-lg transition duration-200 flex items-center gap-2">
+                    <i class="fas fa-play"></i>
+                    <span>Run Installation</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        (function () {
+            const form = document.getElementById('setupForm');
+            const messageDiv = document.getElementById('message');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Function to display messages
+            function showMessage(text, isSuccess = false) {
+                messageDiv.textContent = text;
+                messageDiv.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+                if (isSuccess) {
+                    messageDiv.classList.add('bg-green-100', 'text-green-800');
+                } else {
+                    messageDiv.classList.add('bg-red-100', 'text-red-800');
+                }
+            }
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+
+                // Basic validation
+                const dbName = document.getElementById('db_name').value.trim();
+                if (!dbName) {
+                    showMessage('Please enter a database name.', false);
+                    return;
+                }
+
+                const adminPassword = document.getElementById('admin_password').value;
+                const adminConfirm = document.getElementById('admin_confirm_password').value;
+                if (adminPassword.length < 6) {
+                    showMessage('Administrator password must be at least 6 characters.', false);
+                    return;
+                }
+                if (adminPassword !== adminConfirm) {
+                    showMessage('Administrator passwords do not match.', false);
+                    return;
+                }
+
+                // Collect form data
+                const formData = new FormData(form);
+
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Installing...</span>';
+                showMessage('Installing... Please wait.', true);
+
+                try {
+                    const response = await fetch('backend/create_db_connect.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    result = await response.json();
+
+                    if (response.ok && result.success) {
+                        showMessage(result.message || 'Setup completed successfully! Redirecting to login...', true);
+                        // Redirect after a short delay
+                        setTimeout(() => {
+                            window.location.href = 'index.php';
+                        }, 2000);
+                    } else {
+                        throw new Error(result.message || 'Installation failed.');
+                    }
+                } catch (error) {
+                    console.error('Setup error:', error);
+                    showMessage('Error: ' + error.message, false);
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-play"></i><span>Run Installation</span>';
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

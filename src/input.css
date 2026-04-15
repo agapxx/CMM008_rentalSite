@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+#sidebar-nav > a.active-menu{
+    @apply bg-blue-900 text-white;
+}
+
+#sidebar-nav > a:not(.active-menu):hover{
+    @apply  hover:bg-blue-700 transition;
+}
